@@ -1,0 +1,12 @@
+Options -Indexes
+RewriteEngine On
+
+# Redirect semua ke index.php kecuali file/folder yang ada
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ index.php?url=$1 [QSA,L]
+
+# Keamanan: blokir akses ke folder sensitif
+RedirectMatch 403 ^/config/
+RedirectMatch 403 ^/app/models/
+RedirectMatch 403 ^/app/controllers/
